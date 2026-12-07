@@ -1,4 +1,4 @@
-# Hi, I'm Ad 👋  
+![Ad](assets/header.svg)
 *A curious mind exploring code, security, and systems beneath the surface.*
 
 ---
