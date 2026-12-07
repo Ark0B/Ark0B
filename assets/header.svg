@@ -1,126 +1,265 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="100%" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="title">Ad</title>
-  <desc id="desc">A signal path from raw bits through the kernel and a socket to an intrusion-detection verdict. Curiosity drives clarity. Clarity drives code.</desc>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="100%" role="img" aria-label="Ark0B — Arkodyuti Bhattacharyya">
+  <title>Ark0B — Arkodyuti Bhattacharyya</title>
   <style>
-    .display { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 600; fill: #18181b; }
-    .mono    { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
-    .ink     { fill: #18181b; }
-    .muted   { fill: #71717a; }
-    .acc     { fill: #7c72c4; }
-    .grid    { stroke: #a1a1aa; stroke-opacity: 0.35; stroke-width: 1; fill: none; }
-    .dash    { stroke-dasharray: 2 4; }
-    .trace   { stroke: #18181b; stroke-width: 1.5; fill: none; stroke-linejoin: miter; }
-    .thin    { stroke: #18181b; stroke-width: 1; fill: none; }
-    .acc-st  { stroke: #7c72c4; stroke-width: 1.5; fill: none; }
-
-    /* motion 1: one packet travelling the path, 7s loop (path length 428) */
-    .pulse {
-      stroke: #7c72c4; stroke-width: 4; fill: none;
-      stroke-dasharray: 6 1000;
-      stroke-dashoffset: 6;
-      animation: travel 7s linear infinite;
-    }
-    @keyframes travel {
-      from { stroke-dashoffset: 6; }
-      to   { stroke-dashoffset: -428; }
-    }
-
-    /* motion 2: classifier node lights as the packet reaches it (~78% of the trip) */
-    .verdict-on { fill: #7c72c4; opacity: 0; animation: decide 7s linear infinite; }
-    @keyframes decide {
-      0%, 75%   { opacity: 0; }
-      78%, 88%  { opacity: 1; }
-      92%, 100% { opacity: 0; }
+    :root {
+      --ink: #121714;
+      --ink-2: #48564e;
+      --ink-3: #728279;
+      --mask: #1b5e3a;
+      --mask-soft: rgba(27, 94, 58, 0.06);
+      --contour: rgba(27, 94, 58, 0.24);
+      --gold: #b38630;
+      --gold-soft: rgba(179, 134, 48, 0.12);
+      --rule: #d5dfd9;
+      --grid: rgba(114, 130, 121, 0.28);
     }
 
     @media (prefers-color-scheme: dark) {
-      .display { fill: #e4e4e7; }
-      .ink { fill: #e4e4e7; }
-      .muted { fill: #a1a1aa; }
-      .acc { fill: #9a90e0; }
-      .verdict-on { fill: #9a90e0; }
-      .trace { stroke: #e4e4e7; }
-      .thin { stroke: #e4e4e7; }
-      .acc-st { stroke: #9a90e0; }
-      .pulse { stroke: #9a90e0; }
+      :root {
+        --ink: #e7eee9;
+        --ink-2: #94a79c;
+        --ink-3: #64766c;
+        --mask: #40a56e;
+        --mask-soft: rgba(64, 165, 110, 0.08);
+        --contour: rgba(64, 165, 110, 0.25);
+        --gold: #d6ac56;
+        --gold-soft: rgba(214, 172, 86, 0.12);
+        --rule: #24332b;
+        --grid: rgba(100, 118, 108, 0.32);
+      }
+    }
+
+    .sans {
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .handle {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      fill: var(--ink);
+    }
+
+    .name {
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .role {
+      font-size: 10.5px;
+      fill: var(--ink-2);
+    }
+
+    .meta {
+      font-size: 10px;
+      fill: var(--ink-3);
+    }
+
+    .meta-link {
+      font-size: 10px;
+      fill: var(--mask);
+    }
+
+    .caption {
+      font-size: 9px;
+      fill: var(--ink-3);
+    }
+
+    .callout-title {
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .callout-stable {
+      font-size: 8.5px;
+      fill: var(--mask);
+    }
+
+    .callout-fragile {
+      font-size: 8.5px;
+      fill: var(--gold);
+    }
+
+    .boundary-label {
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--mask);
+    }
+
+    .contour {
+      fill: none;
+      stroke: var(--contour);
+      stroke-width: 1;
+    }
+
+    .boundary {
+      fill: none;
+      stroke: var(--mask);
+      stroke-width: 1.65;
+    }
+
+    .boundary-sweep {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-dasharray: 22 560;
+      stroke-dashoffset: 582;
+      animation: sweep 8.5s linear infinite;
+      opacity: 0.85;
+    }
+
+    .ball-stable {
+      fill: var(--mask-soft);
+      stroke: var(--mask);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 3;
+      animation: orbit-dash 16s linear infinite;
+    }
+
+    .ball-fragile {
+      fill: var(--gold-soft);
+      stroke: var(--gold);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 3;
+      animation: fragile-pulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes sweep {
+      0% { stroke-dashoffset: 582; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes orbit-dash {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -70; }
+    }
+
+    @keyframes fragile-pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pulse { animation: none; opacity: 0; }
-      .verdict-on { animation: none; opacity: 0; }
+      .boundary-sweep {
+        animation: none;
+        opacity: 0;
+      }
+      .ball-stable,
+      .ball-fragile {
+        animation: none;
+        opacity: 0.85;
+      }
     }
   </style>
 
-  <!-- identity: left ~35% -->
+  <defs>
+    <clipPath id="plate-clip">
+      <rect x="344" y="30" width="512" height="178" />
+    </clipPath>
+
+    <marker id="vec-green" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="var(--mask)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+
+    <marker id="vec-gold" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 1 1.5 L 6.5 4 L 1 6.5" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+
+  
   <g id="identity">
-    <text class="display" x="24" y="120" font-size="64" letter-spacing="-1.5">Ad</text>
-    <text class="mono ink" x="26" y="152" font-size="11.5">Curiosity drives clarity.</text>
-    <text class="mono ink" x="26" y="168" font-size="11.5">Clarity drives code.</text>
-    <text class="mono muted" x="26" y="196" font-size="10">endeavouros · wayland</text>
+    <text x="21" y="68" class="sans handle">Ark0B</text>
+    <text x="24" y="96" class="sans name">Arkodyuti Bhattacharyya</text>
+    <text x="24" y="116" class="mono role">ml for security · ai reliability</text>
+
+    <line x1="24" y1="142" x2="294" y2="142" stroke="var(--rule)" stroke-width="1" />
+
+    <text x="24" y="168" class="mono meta">south asian university · new delhi</text>
+    <text x="24" y="188" class="mono meta">endeavouros · pytorch · c</text>
+    <text x="24" y="208" class="mono meta-link">ark0b.github.io/Portfolio</text>
   </g>
 
-  <!-- tiling structure: rules and column gaps -->
-  <g id="frame">
-    <path class="grid" d="M300.5 36 V196" />
-    <path class="grid" d="M300 60.5 H828" />
-    <path class="grid" d="M300 176.5 H828" />
-    <path class="grid dash" d="M420.5 64 V172" />
-    <path class="grid dash" d="M548.5 64 V172" />
-    <path class="grid dash" d="M696.5 64 V172" />
-  </g>
+  
+  <g id="decision-surface">
+    <rect x="344" y="30" width="512" height="178" fill="none" stroke="var(--rule)" stroke-width="1" />
 
-  <g id="headers" class="mono muted" font-size="10">
-    <text x="310" y="50">signal</text>
-    <text x="430" y="50">kernel</text>
-    <text x="558" y="50">socket</text>
-    <text x="706" y="50">verdict</text>
-  </g>
+    
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="429" y1="30" x2="429" y2="35" />
+      <line x1="515" y1="30" x2="515" y2="35" />
+      <line x1="600" y1="30" x2="600" y2="35" />
+      <line x1="685" y1="30" x2="685" y2="35" />
+      <line x1="771" y1="30" x2="771" y2="35" />
 
-  <!-- layer 0: the bit stream is the ASCII for "Ad" -->
-  <g id="signal">
-    <path class="trace" d="M312 116 H318 V100 H324 V116 H354 V100 H360 V116 H366 V100 H378 V116 H390 V100 H396 V116 H408" />
-    <path class="grid dash" d="M360.5 92 V124" />
-  </g>
+      <line x1="429" y1="203" x2="429" y2="208" />
+      <line x1="515" y1="203" x2="515" y2="208" />
+      <line x1="600" y1="203" x2="600" y2="208" />
+      <line x1="685" y1="203" x2="685" y2="208" />
+      <line x1="771" y1="203" x2="771" y2="208" />
 
-  <!-- the path itself -->
-  <g id="path">
-    <path class="trace" d="M408 116 H568 V96 H592" />
-    <path class="trace" d="M672 96 H716" />
-    <path class="trace" d="M724 96 H812" />
-    <path class="thin" d="M812 91 V101" />
-  </g>
+      <line x1="344" y1="74" x2="349" y2="74" />
+      <line x1="344" y1="119" x2="349" y2="119" />
+      <line x1="344" y1="164" x2="349" y2="164" />
 
-  <!-- layer 1: kernel hands the buffer up -->
-  <g id="kernel">
-    <rect class="ink" x="481" y="113" width="6" height="6" />
-    <text class="mono muted" x="484" y="106" font-size="9" text-anchor="middle">recv(2)</text>
-  </g>
+      <line x1="851" y1="74" x2="856" y2="74" />
+      <line x1="851" y1="119" x2="856" y2="119" />
+      <line x1="851" y1="164" x2="856" y2="164" />
+    </g>
 
-  <!-- layer 2: one TCP segment -->
-  <g id="socket">
-    <rect class="thin" x="592.5" y="88.5" width="80" height="15" />
-    <path class="thin" d="M616.5 88 V104" />
-    <text class="mono muted" x="604" y="82" font-size="9" text-anchor="middle">hdr</text>
-    <text class="mono muted" x="644" y="82" font-size="9" text-anchor="middle">payload</text>
-  </g>
+    <g clip-path="url(#plate-clip)">
+      
+      <path d="M 336 154 C 450 142, 550 122, 636 88 C 700 62, 760 44, 845 28" class="contour" />
+      <path d="M 336 114 C 440 102, 530 84, 608 52 C 655 34, 698 28, 745 24" class="contour" />
+      <path d="M 336 72 C 420 62, 492 48, 560 26" class="contour" />
 
-  <!-- layer 3: one split of the classifier -->
-  <g id="verdict">
-    <rect class="thin" x="716.5" y="92.5" width="7" height="7" />
-    <rect class="verdict-on" x="718" y="94" width="4" height="4" />
-    <path class="thin" d="M720 100 V136 H756" />
-    <path class="acc-st" d="M759 132 L767 140 M767 132 L759 140" />
-    <text class="mono muted" x="812" y="84" font-size="9" text-anchor="end">pass</text>
-    <text class="mono muted" x="774" y="139" font-size="9">drop</text>
-  </g>
+      <path d="M 415 212 C 512 196, 598 174, 676 140 C 736 114, 788 100, 864 86" class="contour" />
+      <path d="M 505 212 C 584 196, 650 178, 710 152 C 758 132, 804 120, 864 112" class="contour" />
+      <path d="M 600 212 C 664 196, 716 182, 762 164 C 798 150, 828 144, 864 140" class="contour" />
 
-  <path class="pulse" d="M408 116 H568 V96 H816" />
+      
+      <path d="M 336 190 C 448 178, 558 158, 650 124 C 722 97, 774 80, 864 60" class="boundary" />
+      <path d="M 336 190 C 448 178, 558 158, 650 124 C 722 97, 774 80, 864 60" class="boundary-sweep" />
 
-  <g id="captions" class="mono muted" font-size="9.5">
-    <text x="310" y="196">0x41 0x64</text>
-    <text x="430" y="196">skb → user</text>
-    <text x="558" y="196">orion:443</text>
-    <text x="706" y="196">rf · cicids2017</text>
+      <text x="358" y="178" class="mono boundary-label">∂M</text>
+
+      
+      <g id="regime-stable">
+        <circle cx="468" cy="96" r="26" class="ball-stable" />
+        <circle cx="468" cy="96" r="2.6" fill="var(--mask)" />
+
+        <line x1="468" y1="96" x2="462" y2="79" stroke="var(--mask)" stroke-width="1.3" marker-end="url(#vec-green)" />
+        <line x1="454" y1="102" x2="448" y2="85" stroke="var(--mask)" stroke-width="1.15" opacity="0.85" marker-end="url(#vec-green)" />
+        <line x1="482" y1="92" x2="476" y2="75" stroke="var(--mask)" stroke-width="1.15" opacity="0.85" marker-end="url(#vec-green)" />
+
+        <polyline points="487,78 502,63 512,63" fill="none" stroke="var(--grid)" stroke-width="1" />
+        <text x="517" y="62" class="mono callout-title">B(x₁, δ)</text>
+        <text x="517" y="74" class="mono callout-stable">consistent</text>
+      </g>
+
+      
+      <g id="regime-fragile">
+        <circle cx="696" cy="114" r="26" class="ball-fragile" />
+        <circle cx="696" cy="114" r="2.6" fill="var(--gold)" />
+
+        <line x1="690" y1="106" x2="679" y2="94" stroke="var(--gold)" stroke-width="1.25" marker-end="url(#vec-gold)" />
+        <line x1="702" y1="114" x2="716" y2="120" stroke="var(--gold)" stroke-width="1.25" marker-end="url(#vec-gold)" />
+        <line x1="693" y1="121" x2="684" y2="134" stroke="var(--gold)" stroke-width="1.25" marker-end="url(#vec-gold)" />
+
+        <polyline points="715,132 736,172 746,172" fill="none" stroke="var(--grid)" stroke-width="1" />
+        <text x="751" y="171" class="mono callout-title">B(x₂, δ)</text>
+        <text x="751" y="183" class="mono callout-fragile">divergent</text>
+      </g>
+    </g>
+
+    
+    <text x="344" y="226" class="mono caption">attribution stability</text>
+    <text x="856" y="226" text-anchor="end" class="mono caption">φ(x) vs φ(x + δ)</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MjZmZDA4Yi0zNTU4LTRlYzYtYWI4Yi1kNzZkNGRlYzFiZDQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaApxUGMo0wMi6gsfF28To2wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MjRlNWQxNS0yMDI2LTQwODYtYjg1Ny0xOWJiOTUwMjQ0MzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNocWkDPQDdD0Ynu+IrWiT1/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggX4Yz/shXWOP3XIcxpJhklpHEjK9kqvXyvzW9+zUMAlOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOdWUWbw/e3KcFUIzfvEffoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBpS9I5+rYKEOL/N8XmqpXdAukytoLD0wNvLX3f4Aj4jZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRPbZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcyNmZkMDhiLTM1NTgtNGVjNi1hYjhiLWQ3NmQ0ZGVjMWJkNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNkYTYyMjY0LTdjM2ItNDE0YS1iNDdlLWUwNmY1OGQwZTZmY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBfhjP+yFdY4/dchzGkmGSWkcSMr2Sq9fK/Nb37NQwCU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggB35iqgKO0KDjIc6Zgbt1PVNuj9N9Hh5Im/Wflgo9scCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTJk8vkiSngZOFVBs6bdRcVFBlayLQGwyh1knhqqKvW50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHQ6E5HQ7X39kaoyyHcX/0ZQOzyvMwuwphogtlZaZkde2GPnvj32ydawF3Mu4kBReKp6z5CrN7RNoc9bozdrr74=</c2pa:manifest></metadata></svg>
+</svg>
